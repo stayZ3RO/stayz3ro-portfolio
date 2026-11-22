@@ -1,3 +1,8 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { patternHits } from '../safety-patterns.mjs';
@@ -16,4 +21,23 @@ test('private ranges and device identifiers report kinds without values', () => 
   assert.deepEqual(patternHits('tail' + 'abcdef'), ['tailnet name']);
   assert.deepEqual(patternHits(['02', '01', '02', '03', '04', '05'].join(':')), ['MAC address']);
   assert.deepEqual(patternHits('serial number: EXAMPLE'), ['serial number']);
+});
+
+test('CLI scans published files and keeps optional local names out of logs', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'portfolio-text-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  execFileSync('git', ['init', '-q'], { cwd: dir });
+  const name = 'fictional.project';
+  const list = join(dir, 'names.txt');
+  writeFileSync(list, name + '\n');
+  writeFileSync(join(dir, 'index.html'), ['sample', name.toUpperCase(), 'fictionalXproject', name + '-other'].join('\n'));
+  const run = value => spawnSync(process.execPath, [fileURLToPath(new URL('../check-text.mjs', import.meta.url))], {
+    cwd: dir, encoding: 'utf8', env: { ...process.env, PORTFOLIO_PRIVATE_NAMES: value },
+  });
+  assert.equal(run('').stdout, 'check-text: 0 finding(s)\n');
+  const result = run(list);
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout, 'index.html:2: private name\ncheck-text: 1 finding(s)\n');
+  assert.equal(result.stderr, '');
+  assert.equal(run(list + '.missing').status, 2);
 });
