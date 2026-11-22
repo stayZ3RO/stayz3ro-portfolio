@@ -42,3 +42,4 @@ for (const path of paths) {
   }
 }
 console.log('check-text: %d finding(s)', count);
+if (count) process.exitCode = 1;

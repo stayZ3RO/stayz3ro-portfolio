@@ -36,7 +36,7 @@ test('CLI scans published files and keeps optional local names out of logs', t =
   });
   assert.equal(run('').stdout, 'check-text: 0 finding(s)\n');
   const result = run(list);
-  assert.equal(result.status, 0);
+  assert.equal(result.status, 1);
   assert.equal(result.stdout, 'index.html:2: private name\ncheck-text: 1 finding(s)\n');
   assert.equal(result.stderr, '');
   assert.equal(run(list + '.missing').status, 2);
