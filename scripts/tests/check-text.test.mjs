@@ -7,10 +7,21 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { patternHits } from '../safety-patterns.mjs';
 
-test('documentation ranges, public resolver examples and versions pass', () => {
-  for (const value of ['192.0.2.1', '198.51.100.2', '203.0.113.3', '100.100.100.100', '100.64.0.0', 'v10.1.2.3', '10.256.2.3']) {
+test('documentation ranges, the CGNAT network address and versions pass', () => {
+  for (const value of ['192.0.2.1', '198.51.100.2', '203.0.113.3', '100.64.0.0', 'v10.1.2.3', '10.256.2.3']) {
     assert.deepEqual(patternHits(value), []);
   }
+});
+
+test('classifies escaped IPv4 separators without matching version prefixes', () => {
+  const octets = [10, 0, 0, 1];
+  assert.deepEqual(patternHits(octets.join('\\.')), ['private address']);
+  assert.deepEqual(patternHits(octets.slice(0, 2).join('.') + '\\.' + octets.slice(2).join('.')), ['private address']);
+  assert.deepEqual(patternHits([...octets, 5].join('\\.')), []);
+});
+
+test('reports the CGNAT resolver host', () => {
+  assert.deepEqual(patternHits(Array(4).fill(100).join('.')), ['private address']);
 });
 
 test('private ranges and device identifiers report kinds without values', () => {
