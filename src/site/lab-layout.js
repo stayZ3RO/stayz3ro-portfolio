@@ -14,14 +14,10 @@ function inventoryNode(geometry) {
 export function labDesktopLayout() {
   return {
     nodes: [
-      { id: 'node1', label: 'node a', x: 260, y: 195, R: 30, fs: 15, ldy: 56, sub: 'OptiPlex 7060 Micro · i5-8500T · 32GB RAM',
-        tip: 'DNS · tailscale router' },
-      { id: 'node2', label: 'node b', x: 440, y: 85, R: 30, fs: 15, ldy: 56, sub: 'OptiPlex 3070 Micro · 32GB RAM',
-        tip: 'DNS secondary · tailscale router · container host · monitoring · remote access' },
-      { id: 'node3', label: 'node c', x: 620, y: 195, R: 30, fs: 15, ldy: 56, sub: 'EliteDesk 800 G3 DM · i5-6500T · 16GB · PBS host',
-        tip: 'Backup server · Proxmox Backup Server' },
-      { id: 'vps-edge', x: 695, y: 52, R: 24, fs: 13, ldy: 50, kind: 'vps', sub: 'Netcup VPS · public edge',
-        tip: 'Caddy + HTTPS · blog · Uptime Kuma' },
+      { id: 'node1', x: 260, y: 195, R: 30, fs: 15, ldy: 56 },
+      { id: 'node2', x: 440, y: 85, R: 30, fs: 15, ldy: 56 },
+      { id: 'node3', x: 620, y: 195, R: 30, fs: 15, ldy: 56 },
+      { id: 'vps-edge', x: 695, y: 52, R: 24, fs: 13, ldy: 50, kind: 'vps' },
     ].map(inventoryNode),
     mesh: [[0, 1], [1, 2], [0, 2]],
     edgeLinks: [{ a: 3, b: 2, pkts: 2, speed: 0.00011 }],
@@ -42,14 +38,10 @@ export function labDesktopLayout() {
 export function labMobileLayout() {
   return {
     nodes: [
-      { id: 'node1', label: 'node a', x: 66, y: 84, R: 26, fs: 12.5, ldy: -44, sub: 'OptiPlex 7060 Micro · i5-8500T · 32GB RAM',
-        tip: 'DNS · tailscale router' },
-      { id: 'node2', label: 'node b', x: 180, y: 84, R: 26, fs: 12.5, ldy: -44, sub: 'OptiPlex 3070 Micro · 32GB RAM',
-        tip: 'DNS secondary · tailscale router · container host · monitoring · remote access' },
-      { id: 'node3', label: 'node c', x: 294, y: 84, R: 26, fs: 12.5, ldy: -44, sub: 'EliteDesk 800 G3 DM · i5-6500T · 16GB · PBS host',
-        tip: 'Backup server · Proxmox Backup Server' },
-      { id: 'vps-edge', x: 66, y: 200, R: 22, fs: 12, ldy: 44, kind: 'vps', sub: 'Netcup VPS · public edge',
-        tip: 'Caddy + HTTPS · blog · Uptime Kuma' },
+      { id: 'node1', x: 66, y: 84, R: 26, fs: 12.5, ldy: -44 },
+      { id: 'node2', x: 180, y: 84, R: 26, fs: 12.5, ldy: -44 },
+      { id: 'node3', x: 294, y: 84, R: 26, fs: 12.5, ldy: -44 },
+      { id: 'vps-edge', x: 66, y: 200, R: 22, fs: 12, ldy: 44, kind: 'vps' },
     ].map(inventoryNode),
     mesh: [[0, 1], [1, 2], [0, 2]],
     edgeLinks: [{ a: 3, b: 0, pkts: 2, speed: 0.00011 }],
