@@ -162,40 +162,52 @@ export const SYSTEMS = [
   },
 ];
 
-export const NODE_CARDS = [
+export const LAB = [
   {
-    id: 'node1',
-    label: 'node a',
-    role: 'PRIMARY',
-    spec: 'OptiPlex 7060 Micro · i5-8500T · 32GB RAM · 256GB NVMe',
-    svcs: ['DNS', 'tailscale router'],
+    id: 'node1', label: 'node a', role: 'PRIMARY',
+    hardware: 'OptiPlex 7060 Micro · i5-8500T', ramGB: 32, storage: '256GB NVMe',
+    services: [
+      { name: 'DNS', purpose: 'DNS + network-wide filtering' },
+      { name: 'Tailscale router', card: 'tailscale router', purpose: 'Tailscale subnet router' },
+    ],
   },
   {
-    id: 'node2',
-    label: 'node b',
-    role: null,
-    spec: 'OptiPlex 3070 Micro · 32GB RAM · 256GB NVMe',
-    svcs: ['DNS secondary', 'tailscale router', 'container host', 'monitoring', 'remote access'],
+    id: 'node2', label: 'node b', role: null,
+    hardware: 'OptiPlex 3070 Micro', ramGB: 32, storage: '256GB NVMe',
+    services: [
+      { name: 'DNS secondary', purpose: 'DNS secondary' },
+      { name: 'Tailscale router (secondary)', card: 'tailscale router', purpose: 'Tailscale subnet router' },
+      { name: 'Container host', card: 'container host', purpose: 'container management' },
+      { name: 'Monitoring', card: 'monitoring', purpose: 'Prometheus + Grafana' },
+      { name: 'Remote access', card: 'remote access', purpose: 'remote desktop' },
+    ],
   },
   {
-    id: 'node3',
-    label: 'node c',
-    role: 'BACKUP',
-    spec: 'EliteDesk 800 G3 DM · i5-6500T · 16GB RAM · 256GB NVMe',
-    svcs: ['Backup server · PBS'],
+    id: 'node3', label: 'node c', role: 'BACKUP',
+    hardware: 'EliteDesk 800 G3 DM · i5-6500T', ramGB: 16, storage: '256GB NVMe',
+    figureRamSuffix: ' · PBS host',
+    services: [
+      { name: 'Backup server', card: 'Backup server · PBS', purpose: 'Proxmox Backup Server' },
+    ],
+    figureTip: 'Backup server · Proxmox Backup Server',
   },
 ];
 
-export const FLEET = [
-  ['DNS', 'node1', 'node a', 'DNS + network-wide filtering'],
-  ['Tailscale router', 'node1', 'node a', 'Tailscale subnet router'],
-  ['DNS secondary', 'node2', 'node b', 'DNS secondary'],
-  ['Tailscale router (secondary)', 'node2', 'node b', 'Tailscale subnet router'],
-  ['Container host', 'node2', 'node b', 'container management'],
-  ['Monitoring', 'node2', 'node b', 'Prometheus + Grafana'],
-  ['Remote access', 'node2', 'node b', 'remote desktop'],
-  ['Backup server', 'node3', 'node c', 'Proxmox Backup Server'],
-  ['caddy', 'vps-edge', 'VPS edge', 'reverse proxy + HTTPS'],
-  ['blog', 'vps-edge', 'VPS edge', 'engineering blog'],
-  ['uptime-kuma', 'vps-edge', 'VPS edge', 'status monitoring'],
-];
+export const EDGE = {
+  id: 'vps-edge', label: 'VPS edge', role: 'PUBLIC EDGE', hardware: 'Netcup VPS',
+  services: [
+    { name: 'caddy', display: 'Caddy + HTTPS', purpose: 'reverse proxy + HTTPS' },
+    { name: 'blog', display: 'blog', purpose: 'engineering blog' },
+    { name: 'uptime-kuma', display: 'Uptime Kuma', purpose: 'status monitoring' },
+  ],
+};
+
+export const NODE_CARDS = LAB.map(({ id, label, role, hardware, ramGB, storage, services }) => ({
+  id, label, role,
+  spec: `${hardware} · ${ramGB}GB RAM · ${storage}`,
+  svcs: services.map(service => service.card ?? service.name),
+}));
+
+export const FLEET = [...LAB, EDGE].flatMap(host =>
+  host.services.map(service => [service.name, host.id, host.label, service.purpose])
+);
