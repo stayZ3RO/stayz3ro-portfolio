@@ -8,13 +8,14 @@ const out = process.env.BUILDMETA_OUT || join(root, 'src', 'site', 'buildmeta.js
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
+let timestamp;
 try {
-  execFileSync('git', ['rev-parse', '--verify', 'HEAD'], { cwd: root, stdio: 'ignore' });
+  timestamp = execFileSync('git', ['log', '-1', '--format=%ct'], { cwd: root, encoding: 'utf8' }).trim();
 } catch {
   // Source archives can build without Git metadata.
   process.exit(0);
 }
 
-const now = new Date();
-const buildDate = `${MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+const date = new Date(Number(timestamp) * 1000);
+const buildDate = `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 writeFileSync(out, JSON.stringify({ buildDate }, null, 2) + '\n');
