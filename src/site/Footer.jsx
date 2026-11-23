@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import buildmeta from './buildmeta.json';
 import MotionToggle from './MotionToggle';
 import { LIVE } from './status';
+
+const buildmeta = import.meta.glob('./buildmeta.json', { eager: true, import: 'default' })['./buildmeta.json'];
 
 function utcNow() {
   return new Date().toISOString().slice(11, 19) + ' UTC';
@@ -10,7 +11,7 @@ function utcNow() {
 /* Colophon: status line (pulses only when the live feed is wired), the
    doc tag, build stamp, the motion override and a live UTC clock, under
    a double rule. The stamp comes from the build-time snapshot
-   (scripts/gen-meta.mjs) so it always states when this build was generated. */
+   (scripts/gen-meta.mjs) and shows the UTC date of the latest commit when available. */
 export default function Footer() {
   const [t, setT] = useState('--:--:-- UTC');
   useEffect(() => {
