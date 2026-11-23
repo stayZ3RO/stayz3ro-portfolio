@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { labDesktopLayout, labMobileLayout } from "../../src/site/lab-layout.js";
-import { NODE_CARDS, FLEET } from '../../src/site/data.js';
+import { LAB, NODE_CARDS, FLEET } from '../../src/site/data.js';
 
 test('node card text and order', () => {
   assert.deepEqual(NODE_CARDS, [
@@ -55,3 +55,7 @@ for (const layout of [labDesktopLayout, labMobileLayout]) {
     ]);
   });
 }
+
+test('cluster memory totals 80 GB', () => {
+  assert.equal(LAB.reduce((total, node) => total + node.ramGB, 0), 80);
+});

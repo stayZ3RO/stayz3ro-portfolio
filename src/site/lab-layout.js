@@ -1,3 +1,16 @@
+import { LAB, EDGE } from './data.js';
+
+function inventoryNode(geometry) {
+  if (geometry.id === EDGE.id) {
+    return { ...geometry, sub: EDGE.hardware + ' · public edge',
+      tip: EDGE.services.map(service => service.display).join(' · ') };
+  }
+  const node = LAB.find(node => node.id === geometry.id);
+  return { ...geometry, label: node.label,
+    sub: `${node.hardware} · ${node.ramGB}GB${node.figureRamSuffix ?? ' RAM'}`,
+    tip: node.figureTip ?? node.services.map(service => service.card ?? service.name).join(' · ') };
+}
+
 export function labDesktopLayout() {
   return {
     nodes: [
@@ -9,7 +22,7 @@ export function labDesktopLayout() {
         tip: 'Backup server · Proxmox Backup Server' },
       { id: 'vps-edge', x: 695, y: 52, R: 24, fs: 13, ldy: 50, kind: 'vps', sub: 'Netcup VPS · public edge',
         tip: 'Caddy + HTTPS · blog · Uptime Kuma' },
-    ],
+    ].map(inventoryNode),
     mesh: [[0, 1], [1, 2], [0, 2]],
     edgeLinks: [{ a: 3, b: 2, pkts: 2, speed: 0.00011 }],
     halo: { cx: 110, cy: 236, rx: 70, ry: 62, tag: 'tailnet', tagX: 110, tagY: 314 },
@@ -37,7 +50,7 @@ export function labMobileLayout() {
         tip: 'Backup server · Proxmox Backup Server' },
       { id: 'vps-edge', x: 66, y: 200, R: 22, fs: 12, ldy: 44, kind: 'vps', sub: 'Netcup VPS · public edge',
         tip: 'Caddy + HTTPS · blog · Uptime Kuma' },
-    ],
+    ].map(inventoryNode),
     mesh: [[0, 1], [1, 2], [0, 2]],
     edgeLinks: [{ a: 3, b: 0, pkts: 2, speed: 0.00011 }],
     tailnetBox: { x: 120, y: 150, w: 230, h: 100, tag: 'tailnet' },
