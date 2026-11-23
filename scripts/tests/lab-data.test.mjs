@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { labDesktopLayout, labMobileLayout } from "../../src/site/lab-layout.js";
 import { NODE_CARDS, FLEET } from '../../src/site/data.js';
 
 test('node card text and order', () => {
@@ -43,3 +44,14 @@ test('fleet manifest text and order', () => {
   ['uptime-kuma', 'vps-edge', 'VPS edge', 'status monitoring'],
 ]);
 });
+
+for (const layout of [labDesktopLayout, labMobileLayout]) {
+  test(layout.name + ' map text', () => {
+    assert.deepEqual(layout().nodes.map(({ id, label, sub, tip }) => [id, label, sub, tip]), [
+      ['node1', 'node a', 'OptiPlex 7060 Micro · i5-8500T · 32GB RAM', 'DNS · tailscale router'],
+      ['node2', 'node b', 'OptiPlex 3070 Micro · 32GB RAM', 'DNS secondary · tailscale router · container host · monitoring · remote access'],
+      ['node3', 'node c', 'EliteDesk 800 G3 DM · i5-6500T · 16GB · PBS host', 'Backup server · Proxmox Backup Server'],
+      ['vps-edge', undefined, 'Netcup VPS · public edge', 'Caddy + HTTPS · blog · Uptime Kuma'],
+    ]);
+  });
+}
