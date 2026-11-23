@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { writeFileSync } from 'node:fs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const out = join(root, 'src', 'site', 'buildmeta.json');
+const out = process.env.BUILDMETA_OUT || join(root, 'src', 'site', 'buildmeta.json');
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
