@@ -22,5 +22,6 @@ test('generates the footer date at the selected path', t => {
     '-c', 'commit.gpgSign=false', 'commit', '-q', '--allow-empty', '-m', 'Fixture'], { cwd: root, env });
   execFileSync(process.execPath, [script], { cwd: root, env });
   const meta = JSON.parse(readFileSync(output, 'utf8'));
+  assert.deepEqual(Object.keys(meta), ['buildDate']);
   assert.match(meta.buildDate, /^[a-z]{3} \d{1,2}, \d{4}$/);
 });
