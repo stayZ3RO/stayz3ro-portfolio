@@ -32,4 +32,4 @@ const unused = [...allowed].filter(hash => !inline.has(hash)).sort();
 for (const hash of missing) console.log('missing', hash);
 for (const hash of unused) console.log('unused', hash);
 console.log(`check-csp: ${inline.size} inline script(s), ${missing.length} missing, ${unused.length} unused`);
-if (missing.length) process.exitCode = 1;
+if (missing.length || unused.length) process.exitCode = 1;
