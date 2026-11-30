@@ -1,3 +1,5 @@
+import { LAB } from './data.js';
+
 /* ---------- live status config ----------
    ONE-LINE SETUP: paste your public Uptime Kuma status page base URL and
    slug below, e.g.
@@ -16,7 +18,7 @@ export const STATUS_SLUG = '';
    so the page never implies live polling it is not doing. */
 export const LIVE = Boolean(STATUS_URL && STATUS_SLUG);
 
-const NODE_IDS = ['node1', 'node2', 'node3'];
+const NODE_IDS = LAB.map(node => node.id);
 
 /* Uptime Kuma monitor status codes: 0 = down, 1 = up, 2 = pending, 3 = maintenance. */
 function mapMonitorStatus(code) {

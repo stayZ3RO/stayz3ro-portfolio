@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import LabFigure from './LabFigure';
 import Reveal from './Reveal';
 import SecHead from './SecHead';
-import { NODE_CARDS, FLEET } from './data';
+import { LAB, EDGE, NODE_CARDS, FLEET } from './data';
 import { REDUCED } from './env';
 import { LIVE } from './status';
 
@@ -23,7 +23,7 @@ export default function Lab() {
       <Reveal><p className="lab-sub">// MY INFRASTRUCTURE, RUNNING RIGHT NOW</p></Reveal>
       <Reveal>
         <p className="lab-copy">
-          <strong>Three nodes, 80 gigs of RAM, one Tailscale mesh, and a VPS holding the public edge.</strong>{' '}
+          <strong>Three nodes, {LAB.reduce((total, node) => total + node.ramGB, 0)} gigs of RAM, one Tailscale mesh, and a VPS holding the public edge.</strong>{' '}
           This is where I learn how systems work before I touch them at work. Everything here is real
           and running, and the builds are written up in the field notes. Hover or tap a node card to find it on the map.
         </p>
@@ -65,14 +65,14 @@ export default function Lab() {
         <Reveal
           as="button"
           className="edge-card"
-          data-node="vps-edge"
-          onMouseEnter={() => cardHot(apiRef, 'vps-edge', true)}
-          onMouseLeave={() => cardHot(apiRef, 'vps-edge', false)}
-          onFocus={() => cardHot(apiRef, 'vps-edge', true)}
-          onBlur={() => cardHot(apiRef, 'vps-edge', false)}
+          data-node={EDGE.id}
+          onMouseEnter={() => cardHot(apiRef, EDGE.id, true)}
+          onMouseLeave={() => cardHot(apiRef, EDGE.id, false)}
+          onFocus={() => cardHot(apiRef, EDGE.id, true)}
+          onBlur={() => cardHot(apiRef, EDGE.id, false)}
         >
-          <div className="ec-id">vps-edge <span className="nc-role">PUBLIC EDGE</span></div>
-          <div className="ec-spec">Netcup VPS · Caddy + HTTPS · blog, Uptime Kuma</div>
+          <div className="ec-id">{EDGE.id} <span className="nc-role">{EDGE.role}</span></div>
+          <div className="ec-spec">{EDGE.hardware} · {EDGE.services[0].display} · {EDGE.services.slice(1).map(service => service.display).join(', ')}</div>
         </Reveal>
         <Reveal className="edge-card">
           <div className="ec-id">tailnet</div>
