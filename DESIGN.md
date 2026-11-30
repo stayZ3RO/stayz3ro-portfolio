@@ -267,8 +267,8 @@ For every page a change touches:
 - No external font request (network panel), no hex literals outside
   the token block.
 - `npm run build` passes, the built `index.html` contains the page
-  text, and `src/site/buildmeta.json` is not committed unless the change
-  is a release.
+  text, and generated `src/site/buildmeta.json` stays untracked, including
+  for a release.
 
 ## Changes from the current site
 
