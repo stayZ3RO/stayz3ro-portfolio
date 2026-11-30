@@ -59,19 +59,28 @@ const FIGS = {
     ),
   },
   net: {
-    label: 'WAN into the UDM Pro, then the USW-24-PoE switch out to the Deco access points and the Proxmox nodes, one flat LAN',
+    label: 'WAN into the UDM Pro zone firewall, then the USW-24-PoE switch out to three live segments: servers on the Proxmox nodes, wired workstations, and the Deco Wi-Fi mesh. The lab, CI, agents and guests segments exist and are empty',
     body: (
       <>
-        <Zone x={78} y={22} w={268} h={156} label="FLAT LAN, VLANS NEXT" />
-        <line className="l" x1="36" y1="100" x2="122" y2="100" />
-        <line className="l hot" x1="122" y1="100" x2="210" y2="100" />
-        <line className="l" x1="210" y1="100" x2="302" y2="62" />
-        <line className="l" x1="210" y1="100" x2="302" y2="138" />
-        <Node x={36} y={100} label="WAN" />
-        <Node x={122} y={100} label="UDM Pro" hot />
-        <Node x={210} y={100} label="PoE switch" dy={-14} />
-        <Node x={302} y={62} label="Deco APs" />
-        <Node x={302} y={138} label="Proxmox" />
+        <Zone x={200} y={8} w={152} h={42} label="SERVERS" />
+        <Zone x={200} y={56} w={152} h={42} label="CLIENTS" />
+        <Zone x={200} y={104} w={152} h={42} label="WI-FI, UNTRUSTED" />
+        <Zone x={200} y={152} w={152} h={40} label="LAB, CI, AGENTS, GUESTS" />
+        <text x={208} y={182}>created, empty</text>
+        <line className="l" x1="26" y1="100" x2="92" y2="100" />
+        <line className="l hot" x1="92" y1="100" x2="156" y2="100" />
+        <line className="l" x1="156" y1="100" x2="220" y2="37" />
+        <line className="l" x1="156" y1="100" x2="220" y2="85" />
+        <line className="l" x1="156" y1="100" x2="220" y2="133" />
+        <Node x={26} y={100} label="WAN" />
+        <Node x={92} y={100} label="UDM Pro" hot />
+        <Node x={156} y={100} label="PoE switch" dy={-14} />
+        <Node x={220} y={37} label="" />
+        <Node x={220} y={85} label="" />
+        <Node x={220} y={133} label="" />
+        <text x={234} y={40}>Proxmox nodes</text>
+        <text x={234} y={88}>workstations</text>
+        <text x={234} y={136}>Deco APs</text>
       </>
     ),
   },
