@@ -54,6 +54,9 @@ jobs:
       - name: Secret scan
         run: gitleaks git . --redact --no-banner
 
+      - name: Check published text
+        run: node scripts/check-text.mjs
+
       - name: List Markdown files
         run: |
           set -euo pipefail
